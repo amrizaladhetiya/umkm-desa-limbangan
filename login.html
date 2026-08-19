@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin - KKN GIAT 16 Desa Limbangan Kab Kendal</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex items-center justify-center p-4">
+    <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-8 w-full max-w-md shadow-lg">
+        <div class="flex flex-col items-center mb-8 text-center">
+            <img alt="Village Logo" class="w-16 h-16 object-contain mb-4" src="assets/images/logo.png" />
+            <h1 class="text-display-md font-bold text-heritage-maroon">Login Admin</h1>
+            <p class="text-body-sm text-on-surface-variant mt-2">Silakan masukkan password untuk mengakses panel pengelola katalog.</p>
+        </div>
+        
+        <form id="login-form" class="flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+                <label class="text-label-caps font-semibold text-heritage-maroon" for="password">Password</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">lock</span>
+                    <input class="w-full pl-10 pr-4 py-3 bg-surface border border-golden-sand rounded-lg text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors" id="password" type="password" placeholder="Masukkan password" required />
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-heritage-maroon text-white font-label-caps py-3 rounded-full hover:opacity-90 transition-opacity shadow-md flex items-center justify-center gap-2 mt-2">
+                <span>Masuk</span>
+                <span class="material-symbols-outlined text-[18px]">login</span>
+            </button>
+            
+            <a href="index.html" class="text-center text-body-sm text-on-surface-variant hover:text-heritage-maroon transition-colors mt-4 inline-flex justify-center items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span> Kembali ke Beranda
+            </a>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('login-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const password = document.getElementById('password').value;
+                if (password === 'KKNGiat16UNNES') {
+                    localStorage.setItem('is_admin', 'true');
+                    window.location.href = 'admin_dashboard.html';
+                } else {
+                    alert('Password salah!');
+                }
+            });
+            
+            // Redirect jika sudah login
+            if (localStorage.getItem('is_admin') === 'true') {
+                window.location.href = 'admin_dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>
