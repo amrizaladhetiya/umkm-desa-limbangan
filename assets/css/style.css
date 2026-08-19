@@ -1,0 +1,117 @@
+/* Color Palette Variables */
+:root {
+    --dark-teal: #1F4E5F;
+    --muted-teal: #7A9E7E;
+    --jet-black: #23313A;
+    --parchment: #F7F5F0;
+}
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+    margin: 0;
+    padding: 0;
+    background-color: #fef9ef; 
+    color: var(--jet-black); 
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Color Scheme Utility Classes & Overrides */
+.bg-dark-teal,
+.bg-heritage-maroon,
+.bg-primary-container {
+    background-color: var(--dark-teal) !important;
+    color: var(--parchment) !important;
+}
+
+.text-dark-teal,
+.text-heritage-maroon {
+    color: var(--dark-teal) !important;
+}
+
+.border-dark-teal,
+.border-heritage-maroon {
+    border-color: var(--dark-teal) !important;
+}
+
+/* Interactive Hover States (Dark Teal -> Muted Teal) */
+a.bg-heritage-maroon:hover,
+button.bg-heritage-maroon:hover,
+.bg-heritage-maroon:hover,
+.hover\:bg-primary:hover {
+    background-color: var(--muted-teal) !important;
+    color: #ffffff !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a.text-heritage-maroon:hover,
+.hover\:text-heritage-maroon:hover {
+    color: var(--muted-teal) !important;
+    transition: color 0.3s ease;
+}
+
+/* Jet Black Secondary & Dark Elements */
+.text-jet-black,
+.text-on-surface,
+.text-on-surface-variant {
+    color: var(--jet-black);
+}
+
+.bg-deep-earth {
+    background-color: var(--jet-black) !important;
+}
+
+/* Full Width Navbar Header */
+header {
+    width: 100%;
+}
+
+/* Hero Slideshow Styles */
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 0;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+/* Hero Section Layout & Centering */
+.hero-section {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hero Section Image & Overlay Mask Fade */
+.hero-bg-wrapper,
+#hero-slideshow,
+.hero-section::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+
+

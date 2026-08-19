@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tambah Produk Baru - KKN GIAT 16 Desa Limbangan Kab Kendal</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+    <!-- Mobile Header -->
+    <header class="md:hidden bg-surface-container-low border-b border-outline-variant sticky top-0 z-50 flex flex-col w-full">
+        <div class="flex justify-between items-center p-4">
+            <div class="flex items-center gap-3">
+                <img alt="Village Logo" class="w-10 h-10 object-contain" src="assets/images/logo.png" />
+                <span class="font-bold text-heritage-maroon">Admin Panel</span>
+            </div>
+            <button id="mobile-menu-button" class="text-heritage-maroon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden w-full bg-background border-t border-outline-variant px-4 py-4">
+            <nav class="flex flex-col gap-4">
+                <a class="flex items-center gap-3 text-on-surface-variant hover:text-heritage-maroon transition-colors font-semibold" href="admin_dashboard.html">
+                    <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                    Katalog
+                </a>
+                <a class="flex items-center gap-3 text-on-surface-variant hover:text-error transition-colors font-semibold" href="index.html">
+                    <span class="material-symbols-outlined text-[20px]">logout</span>
+                    Logout
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SideNavBar Component -->
+    <nav
+        class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant flex-col gap-2 p-4 z-40">
+        <div class="flex items-center gap-4 mb-8 px-4 mt-4">
+            <img alt="Village Logo" class="w-12 h-12 object-contain" src="assets/images/logo.png" />
+            <div>
+                <h2 class="text-title-lg font-title-lg font-bold text-heritage-maroon dark:text-primary-fixed">Admin
+                    Panel</h2>
+                <p class="text-label-caps font-label-caps text-on-surface-variant">Kelola Katalog Desa</p>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col gap-2">
+            <a class="flex items-center gap-3 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 scale-95 duration-150"
+                href="admin_dashboard.html">
+                <span class="material-symbols-outlined" data-icon="inventory_2" data-weight="fill"
+                    style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                <span class="text-label-caps font-label-caps">Katalog</span>
+            </a>
+        </div>
+        <div class="mt-auto">
+            <a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high px-4 py-3 rounded-lg hover:bg-surface-container-high dark:hover:bg-surface-container transition-all"
+                href="index.html">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                <span class="text-label-caps font-label-caps">Logout</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Main Content -->
+    <main class="flex-1 w-full ml-0 md:ml-64 p-4 md:p-12 lg:p-16 max-w-7xl overflow-x-hidden">
+        <header class="mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold font-display-lg-mobile md:font-display-lg text-heritage-maroon mb-4">Tambah
+                Produk UMKM Baru</h1>
+            <p class="text-body-md font-body-md text-on-surface-variant max-w-2xl">Masukkan detail produk atau usaha
+                warga Desa Limbangan Kab Kendal untuk ditampilkan di katalog digital. Pastikan informasi akurat dan foto
+                menarik.
+            </p>
+        </header>
+        <form id="form-tambah-katalog" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- Left Column: Image Upload -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <div
+                    class="bg-warm-parchment border border-outline-variant rounded-xl p-card-padding flex flex-col items-center justify-center min-h-[300px] hover:shadow-lg hover:shadow-black/5 transition-shadow cursor-pointer relative group">
+                    <input accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                        id="product-image" type="file" />
+                    <div id="preview-container"
+                        class="flex flex-col items-center justify-center text-center p-6 border-2 border-dashed border-golden-sand rounded-lg w-full h-full group-hover:border-heritage-maroon transition-colors bg-surface overflow-hidden">
+                        <span class="material-symbols-outlined text-4xl text-heritage-maroon mb-4"
+                            data-icon="add_photo_alternate">add_photo_alternate</span>
+                        <p class="text-label-caps font-label-caps text-heritage-maroon mb-2">Unggah Foto Utama</p>
+                        <p class="text-body-sm font-body-sm text-on-surface-variant">Format JPG, PNG (Maks
+                            5MB)<br />Rasio 4:3 disarankan</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Form Fields -->
+            <div class="lg:col-span-8 bg-warm-parchment border border-outline-variant rounded-xl p-8 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Nama Produk -->
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="product-name">Nama
+                            Produk / Usaha</label>
+                        <input
+                            class="w-full bg-surface border border-golden-sand rounded-lg px-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors"
+                            id="product-name" name="product-name" placeholder="Contoh: Kripik Pisang Darramas"
+                            required="" type="text" />
+                    </div>
+                    <!-- Nama Pemilik -->
+                    <div class="flex flex-col gap-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="owner-name">Nama
+                            Pemilik</label>
+                        <input
+                            class="w-full bg-surface border border-golden-sand rounded-lg px-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors"
+                            id="owner-name" name="owner-name" placeholder="Contoh: Ibu Darwati" required=""
+                            type="text" />
+                    </div>
+                    <!-- Harga / Rentang Harga -->
+                    <div class="flex flex-col gap-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="price">Harga</label>
+                        <div class="relative flex items-center w-full">
+                            <span
+                                class="absolute left-4 text-body-md text-on-surface-variant font-semibold select-none">Rp.</span>
+                            <input
+                                class="w-full bg-surface border border-golden-sand rounded-lg pl-12 pr-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors"
+                                id="price" name="price" placeholder="Contoh: 15.000" required="" type="text" />
+                        </div>
+                    </div>
+                    <!-- Dusun / Lokasi -->
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="dusun">Lokasi /
+                            Dusun</label>
+                        <input
+                            class="w-full bg-surface border border-golden-sand rounded-lg px-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors"
+                            id="dusun" name="dusun" placeholder="Contoh: Krajan" required="" type="text" />
+                    </div>
+                    <!-- Alamat Lengkap -->
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="alamat">Alamat
+                            Lengkap</label>
+                        <input
+                            class="w-full bg-surface border border-golden-sand rounded-lg px-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors"
+                            id="alamat" name="alamat" placeholder="Contoh: Jl. Raya Bendiljati Wetan No. 12"
+                            type="text" />
+                    </div>
+                    <!-- Nomor Telepon / WA -->
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="nomor_telepon">Nomor
+                            Telepon / WA</label>
+                        <input
+                            class="w-full bg-surface border border-golden-sand rounded-lg px-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors"
+                            id="nomor_telepon" name="nomor_telepon" placeholder="Contoh: 081234567890" type="tel"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                    </div>
+                    <!-- Actions -->
+                    <div class="md:col-span-2 flex justify-end gap-4 mt-4 pt-6 border-t border-outline-variant">
+                        <a href="admin_dashboard.html"
+                            class="inline-block px-6 py-3 rounded-lg border border-heritage-maroon text-heritage-maroon font-label-caps text-label-caps hover:bg-surface-container transition-colors text-center">
+                            Batal
+                        </a>
+                        <button
+                            class="px-8 py-3 rounded-full bg-heritage-maroon text-white font-label-caps text-label-caps hover:bg-deep-earth transition-colors shadow-md hover:shadow-lg flex items-center gap-2"
+                            type="submit">
+                            <span class="material-symbols-outlined" data-icon="save">save</span>
+                            Simpan Produk
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/katalog.js"></script>
+    <script src="assets/js/mobile-menu.js"></script>
+</body>
+
+</html>

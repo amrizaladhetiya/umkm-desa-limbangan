@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KKN GIAT 16 Desa Limbangan Kab Kendal UMKM Catalog</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header
+        class="w-full bg-background dark:bg-surface-container-highest border-b border-outline-variant sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-container-margin h-20 flex justify-between items-center w-full">
+            <div class="flex items-center gap-3">
+                <img alt="Village Logo" class="w-12 h-12 object-contain" src="assets/images/logo.png" />
+                <div class="flex flex-col">
+                    <span class="text-title-lg font-title-lg text-heritage-maroon dark:text-primary-fixed">KKN GIAT 16
+                        Desa
+                        Limbangan Kab Kendal</span>
+                    <span class="text-label-caps font-label-caps text-on-surface-variant">Katalog UMKM Desa</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-6">
+                <a class="text-heritage-maroon dark:text-primary-fixed border-b-2 border-heritage-maroon pb-1 font-bold text-label-caps font-label-caps hover:text-heritage-maroon dark:hover:text-primary-fixed transition-colors opacity-80 scale-98"
+                    href="index.html">Beranda</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant text-label-caps font-label-caps hover:text-heritage-maroon dark:hover:text-primary-fixed transition-colors"
+                    href="katalog.html">Katalog UMKM</a>
+
+            </nav>
+            <div class="hidden md:block">
+                <a href="admin_dashboard.html"
+                    class="inline-block bg-heritage-maroon text-on-primary px-4 py-2 rounded-full text-label-caps font-label-caps hover:bg-primary transition-colors">Admin
+                    Login</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-on-surface flex items-center">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden w-full bg-background border-t border-outline-variant px-4 py-4">
+            <nav class="flex flex-col gap-4">
+                <a class="text-on-surface-variant font-label-caps hover:text-heritage-maroon transition-colors" href="index.html">Beranda</a>
+                <a class="text-on-surface-variant font-label-caps hover:text-heritage-maroon transition-colors" href="katalog.html">Katalog UMKM</a>
+                <a href="admin_dashboard.html" class="inline-block bg-heritage-maroon text-on-primary px-4 py-2 rounded-full text-label-caps font-label-caps hover:bg-primary transition-colors text-center">Admin Login</a>
+            </nav>
+        </div>
+    </header>
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section
+            class="hero-section relative w-full min-h-[calc(100vh-80px)] flex flex-col items-center justify-center overflow-hidden bg-background">
+            <!-- Slideshow Background & Masked Overlay Wrapper -->
+            <div class="hero-bg-wrapper absolute inset-0 z-0 pointer-events-none">
+                <div id="hero-slideshow" class="absolute inset-0 z-0"></div>
+                <div class="absolute inset-0 bg-black/45 z-10"></div>
+            </div>
+            <div
+                class="relative z-10 text-center text-white px-4 md:px-8 max-w-4xl mx-auto flex flex-col items-center gap-6">
+                <span class="text-label-caps font-label-caps tracking-widest text-golden-sand">KKN GIAT 16 UNNES ·
+                    Limbangan Kab Kendal</span>
+                <h1 class="text-3xl md:text-5xl font-bold font-display-lg-mobile md:font-display-lg">KKN Desa
+                    Limbangan Kab Kendal</h1>
+                <p class="text-body-md font-body-md max-w-2xl text-white/90">Lihat usaha lokal Desa Limbangan- Lengkap
+                    dengan foto, harga, lokasi dan nomor kontak.</p>
+                <div class="flex gap-4 mt-4 flex-wrap justify-center">
+                    <a class="bg-heritage-maroon text-white px-6 py-3 rounded-full text-label-caps font-label-caps hover:bg-primary transition-colors flex items-center gap-2"
+                        href="katalog.html">
+                        Jelajahi <span id="btn-count-umkm">22</span> UMKM <span
+                            class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                    <a class="border border-white text-white px-6 py-3 rounded-full text-label-caps font-label-caps hover:bg-white/10 transition-colors backdrop-blur-sm"
+                        href="katalog.html">
+                        Preview UMKM
+                    </a>
+                </div>
+                <div class="mt-8 flex gap-8 items-center text-white/80 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span id="count-umkm" class="font-bold text-2xl text-white">22</span> UMKM terdata
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="count-dusun" class="font-bold text-2xl text-white">3</span> dusun terwakili
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Product Grid Section -->
+        <section class="max-w-7xl mx-auto p-4 md:p-8 pt-8 md:pt-12">
+            <div class="flex justify-between items-end mb-10 border-b border-outline-variant pb-4">
+                <div>
+                    <span
+                        class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">Etalase
+                        Warga</span>
+                    <h2 class="text-display-lg-mobile font-display-lg-mobile text-heritage-maroon mt-2">Kenali UMKM di
+                        desa</h2>
+                </div>
+                <a class="text-label-caps font-label-caps text-heritage-maroon hover:text-primary transition-colors flex items-center gap-1 border-b border-heritage-maroon pb-0.5"
+                    href="katalog.html">
+                    Lihat semua <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </a>
+            </div>
+            <div id="umkm-grid-index" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                <!-- Data UMKM akan dirender di sini oleh Supabase -->
+            </div>
+        </section>
+        <!-- Informational Banner -->
+        <section id="tentang-kami" class="bg-surface-container-high py-16">
+            <div class="max-w-7xl mx-auto px-container-margin grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="col-span-1 md:col-span-3">
+                    <span
+                        class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-widest">TENTANG
+                        KKN</span>
+                </div>
+                <div class="col-span-1 md:col-span-6">
+                    <h3 class="text-headline-md font-headline-md text-heritage-maroon">KKN GIAT 16 Desa Limbangan
+                        Merupakan kegiatan pengabdian mahasiswa Universitas Negeri Semarang dengan tema "Inovasi Desa
+                        Untuk Pemberdayaan Ekonomi Dan Penguatan Karakter Masyarakat Desa Limbangan Kabupaten Kendal".
+                    </h3>
+                </div>
+                <div class="col-span-1 md:col-span-3 flex md:justify-end">
+                    <a class="text-label-caps font-label-caps text-heritage-maroon hover:text-primary transition-colors flex items-center gap-1 border-b border-heritage-maroon pb-0.5"
+                        href="katalog.html">
+                        Jelajahi katalog UMKM <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer id="kontak"
+        class="bg-deep-earth dark:bg-tertiary-container w-full py-12 text-warm-parchment dark:text-on-tertiary-container">
+        <div class="max-w-7xl mx-auto px-container-margin grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            <div class="col-span-1 lg:col-span-2 flex items-start gap-4">
+                <img alt="KKN Logo" class="w-12 h-12 object-contain bg-white rounded-full"
+                    src="assets/images/logo.png" />
+                <div>
+                    <span class="text-title-lg font-title-lg font-bold text-warm-parchment block mb-1">KKN Desa
+                        Limbangan Kab Kendal</span>
+                    <span class="text-body-sm font-body-sm text-warm-parchment/80">Literasi Digital Menuju Desa Ramah
+                        Lingkungan</span>
+                </div>
+            </div>
+            <div class="col-span-1 flex flex-col gap-2">
+                <span class="text-label-caps font-label-caps text-warm-parchment/50 mb-2">LOKASI</span>
+                <span class="text-body-sm font-body-sm text-warm-parchment/80">Desa Limbangan Kab Kendal</span>
+            </div>
+            <div class="col-span-1 flex flex-col gap-2 items-start md:items-end">
+                <span class="text-label-caps font-label-caps text-warm-parchment/50 mb-2">SOCIAL</span>
+                <a class="text-body-sm font-body-sm text-warm-parchment/80 hover:text-golden-sand transition-colors flex items-center gap-1"
+                    href="https://www.instagram.com/giat16.limbangankendal/" target="_blank"
+                    rel="noopener noreferrer">Instagram @giat16.limbangankendal <span
+                        class="material-symbols-outlined text-[14px]">arrow_outward</span></a>
+                <a class="text-body-sm font-body-sm text-warm-parchment/80 hover:text-golden-sand transition-colors flex items-center gap-1"
+                    href="https://www.tiktok.com/@giat16.limbangankendal" target="_blank"
+                    rel="noopener noreferrer">TikTok
+                    @giat16.limbangankendal <span class="material-symbols-outlined text-[14px]">arrow_outward</span></a>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-container-margin mt-12 pt-6 border-t border-warm-parchment/10 text-center md:text-left">
+            <p class="text-label-caps font-label-caps text-warm-parchment/60">© 2026 PoTaWeb. All Rights Reserved Design
+                by <a href="https://instagram.com/amrizal_adhetiya" target="_blank"
+                    class="hover:text-blue-400 underline transition-colors">@amrizal_adhetiya</a>.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/katalog.js"></script>
+    <script src="assets/js/hero-slideshow.js"></script>
+    <script src="assets/js/mobile-menu.js"></script>
+</body>
+
+</html>
