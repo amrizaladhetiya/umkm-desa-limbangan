@@ -11,12 +11,50 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Tambah Katalog Page Logic
     const formTambah = document.getElementById('form-tambah-katalog');
     if (formTambah) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const editId = urlParams.get('id');
+        let existingFotoUrl = null;
+
         const fileInput = document.getElementById('product-image');
         const previewContainer = document.getElementById('preview-container');
         let originalPreviewHTML = '';
 
         if (previewContainer) {
             originalPreviewHTML = previewContainer.innerHTML;
+        }
+
+        if (editId) {
+            document.title = 'Edit Produk - KKN GIAT 16 Desa Limbangan Kab Kendal';
+            const pageTitle = document.getElementById('page-title');
+            if (pageTitle) pageTitle.innerText = 'Edit Produk UMKM';
+            
+            const submitBtn = formTambah.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.innerHTML = '<span class="material-symbols-outlined" data-icon="save">save</span> Update Produk';
+            }
+
+            // Fetch data
+            window.supabaseClient
+                .from('katalog_umkm')
+                .select('*')
+                .eq('id', editId)
+                .single()
+                .then(({ data, error }) => {
+                    if (data && !error) {
+                        document.getElementById('product-name').value = data.nama_usaha || '';
+                        document.getElementById('owner-name').value = data.pemilik || '';
+                        document.getElementById('price').value = data.harga ? Number(data.harga).toLocaleString('id-ID') : '';
+                        document.getElementById('dusun').value = data.dusun || '';
+                        if (document.getElementById('alamat')) document.getElementById('alamat').value = data.alamat || '';
+                        if (document.getElementById('nomor_telepon')) document.getElementById('nomor_telepon').value = data.nomor_telepon || '';
+                        
+                        if (data.foto_url && data.foto_url !== defaultImage) {
+                            previewContainer.innerHTML = `<img src="${data.foto_url}" class="w-full h-full object-cover rounded-lg" alt="Preview"/>`;
+                            previewContainer.classList.remove('p-6', 'border-2', 'border-dashed');
+                            existingFotoUrl = data.foto_url;
+                        }
+                    }
+                });
         }
 
         if (fileInput && previewContainer) {
@@ -62,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const fileInput = document.getElementById('product-image');
-                let fotoBase64 = defaultImage;
+                let fotoBase64 = existingFotoUrl || defaultImage;
                 
                 if (fileInput && fileInput.files && fileInput.files.length > 0) {
                     fotoBase64 = await compressImage(fileInput.files[0]);
@@ -80,20 +118,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 console.log('Payload yang akan dikirim:', payload);
 
-                const { data, error } = await window.supabaseClient
-                    .from('katalog_umkm')
-                    .insert([ payload ]);
+                let res;
+                if (editId) {
+                    res = await window.supabaseClient
+                        .from('katalog_umkm')
+                        .update(payload)
+                        .eq('id', editId);
+                } else {
+                    res = await window.supabaseClient
+                        .from('katalog_umkm')
+                        .insert([ payload ]);
+                }
+                
+                const { data, error } = res;
 
                 if (error) {
                     console.error('Supabase Error:', error);
-                    alert('Gagal menambahkan data: ' + error.message);
+                    alert('Gagal menyimpan data: ' + error.message);
                 } else {
-                    alert('Data berhasil ditambahkan!');
-                    formTambah.reset();
-                    if (previewContainer) {
-                        previewContainer.innerHTML = originalPreviewHTML;
-                        previewContainer.classList.add('p-6', 'border-2', 'border-dashed');
-                    }
+                    alert('Data berhasil disimpan!');
+                    window.location.href = 'admin_dashboard.html';
                 }
             } catch (err) {
                 console.error('Unexpected Error:', err);
@@ -124,6 +168,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+function animateValue(obj, start, end, duration) {
+    if (!obj) return;
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        // ease-out effect
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        obj.innerHTML = Math.floor(easeOut * (end - start) + start);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        } else {
+            obj.innerHTML = end; // Ensure exact final number
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
 async function fetchDataBeranda() {
     const gridBeranda = document.getElementById('umkm-grid-index');
     gridBeranda.innerHTML = '<p class="col-span-full text-center text-on-surface-variant">Memuat data UMKM...</p>';
@@ -143,12 +205,15 @@ async function fetchDataBeranda() {
     const countUmkm = document.getElementById('count-umkm');
     const countDusun = document.getElementById('count-dusun');
 
-    if (btnCountUmkm) btnCountUmkm.innerText = data ? data.length : 0;
-    if (countUmkm) countUmkm.innerText = data ? data.length : 0;
+    const duration = 1000;
+    const totalUmkm = data ? data.length : 0;
+
+    if (btnCountUmkm) animateValue(btnCountUmkm, 0, totalUmkm, duration);
+    if (countUmkm) animateValue(countUmkm, 0, totalUmkm, duration);
     
     if (countDusun && data) {
         const uniqueDusun = new Set(data.map(item => item.dusun).filter(Boolean));
-        countDusun.innerText = uniqueDusun.size;
+        animateValue(countDusun, 0, uniqueDusun.size, duration);
     }
 
     if (!data || data.length === 0) {
@@ -233,9 +298,9 @@ async function fetchDataAdmin() {
             </td>
             <td class="flex justify-end gap-2 pt-4 pb-1 md:table-cell md:px-6 md:py-4 md:text-right md:sticky md:right-0 md:bg-surface-container-lowest md:z-10 group-hover:bg-surface-variant/30 transition-colors">
                 <div class="flex justify-end gap-2 opacity-100 visible w-full md:w-auto">
-                    <button class="p-2 flex-1 md:flex-none flex justify-center text-on-surface-variant bg-surface-container md:bg-transparent border border-outline-variant/50 md:border-transparent hover:text-heritage-maroon hover:bg-surface-container-high rounded-lg transition-colors" title="Edit">
+                    <a href="tambah_katalog.html?id=${item.id}" class="p-2 flex-1 md:flex-none flex justify-center text-on-surface-variant bg-surface-container md:bg-transparent border border-outline-variant/50 md:border-transparent hover:text-heritage-maroon hover:bg-surface-container-high rounded-lg transition-colors" title="Edit">
                         <span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
-                    </button>
+                    </a>
                     <button onclick="hapusUMKM('${item.id}')" class="p-2 flex-1 md:flex-none flex justify-center text-error bg-error-container/20 md:bg-transparent md:text-on-surface-variant border border-error/20 md:border-transparent hover:text-error hover:bg-error-container rounded-lg transition-colors" title="Hapus">
                         <span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span>
                     </button>
