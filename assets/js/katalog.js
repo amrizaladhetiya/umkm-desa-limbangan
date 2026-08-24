@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         document.getElementById('dusun').value = data.dusun || '';
                         if (document.getElementById('alamat')) document.getElementById('alamat').value = data.alamat || '';
                         if (document.getElementById('nomor_telepon')) document.getElementById('nomor_telepon').value = data.nomor_telepon || '';
+                        if (document.getElementById('deskripsi')) document.getElementById('deskripsi').value = data.deskripsi || '';
                         
                         if (data.foto_url && data.foto_url !== defaultImage) {
                             previewContainer.innerHTML = `<img src="${data.foto_url}" class="w-full h-full object-cover rounded-lg" alt="Preview"/>`;
@@ -91,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const dusun = document.getElementById('dusun').value;
             const alamat = document.getElementById('alamat') ? document.getElementById('alamat').value : null;
             const nomor_telepon = document.getElementById('nomor_telepon') ? document.getElementById('nomor_telepon').value : null;
+            const deskripsi = document.getElementById('deskripsi') ? document.getElementById('deskripsi').value : null;
 
             // Optional loading state
             const submitBtn = formTambah.querySelector('button[type="submit"]');
@@ -113,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     dusun: dusun,
                     alamat: alamat,
                     nomor_telepon: nomor_telepon,
+                    deskripsi: deskripsi,
                     foto_url: fotoBase64
                 };
                 
@@ -221,33 +224,54 @@ async function fetchDataBeranda() {
         return;
     }
 
-    // Limit to 4 cards for Beranda preview
-    const renderData = data.slice(0, 4);
+    // Save data globally so modal can access it
+    allKatalogData = data;
 
-    gridBeranda.innerHTML = '';
-    renderData.forEach(item => {
-        const card = `
-        <div class="bg-warm-parchment rounded-xl border border-surface-variant overflow-hidden hover:shadow-lg transition-shadow group flex flex-col h-full">
-            <div class="relative h-48 w-full overflow-hidden">
-                <img alt="${item.nama_usaha}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${item.foto_url || defaultImage}"/>
-                <div class="absolute top-3 left-3 bg-heritage-maroon/90 backdrop-blur-sm text-white px-2 py-1 rounded-sm text-[10px] font-bold tracking-wider uppercase">${item.dusun}</div>
-            </div>
-            <div class="p-card-padding flex flex-col flex-grow">
-                <span class="text-label-caps font-label-caps text-on-surface-variant mb-1 uppercase">PEMILIK · ${item.pemilik}</span>
-                <h3 class="text-title-lg font-title-lg text-heritage-maroon mb-2">${item.nama_usaha}</h3>
-                ${item.alamat ? `<p class="text-body-sm font-body-sm text-on-surface-variant mb-1 flex items-start gap-1"><span class="material-symbols-outlined text-[14px] mt-0.5">location_on</span> <span class="line-clamp-2">${item.alamat}</span></p>` : ''}
-                ${item.nomor_telepon ? `<p class="text-body-sm font-body-sm text-on-surface-variant mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">call</span> ${item.nomor_telepon}</p>` : ''}
-                <div class="mt-auto pt-4 border-t border-surface-variant flex justify-between items-center">
-                    <span class="text-body-sm font-body-sm font-bold text-on-surface truncate pr-2">${formatRupiah(item.harga)}</span>
-                    <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-heritage-maroon group-hover:bg-heritage-maroon group-hover:text-white transition-colors shrink-0">
-                        <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
-                    </button>
+    function renderEtalase() {
+        gridBeranda.style.opacity = '0';
+        setTimeout(() => {
+            const shuffled = shuffleArray([...allKatalogData]);
+            const renderData = shuffled.slice(0, 4);
+            gridBeranda.innerHTML = '';
+            renderData.forEach(item => {
+                const card = `
+                <div onclick="bukaPreview('${item.id}')" class="cursor-pointer bg-warm-parchment rounded-xl border border-surface-variant overflow-hidden hover:shadow-lg transition-shadow group flex flex-col h-full">
+                    <div class="relative h-48 w-full overflow-hidden">
+                        <img alt="${item.nama_usaha}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="${item.foto_url || defaultImage}"/>
+                        <div class="absolute top-3 left-3 bg-heritage-maroon/90 backdrop-blur-sm text-white px-2 py-1 rounded-sm text-[10px] font-bold tracking-wider uppercase">${item.dusun}</div>
+                    </div>
+                    <div class="p-card-padding flex flex-col flex-grow">
+                        <span class="text-label-caps font-label-caps text-on-surface-variant mb-1 uppercase">PEMILIK · ${item.pemilik}</span>
+                        <h3 class="text-title-lg font-title-lg text-heritage-maroon mb-2">${item.nama_usaha}</h3>
+                        ${item.alamat ? `<p class="text-body-sm font-body-sm text-on-surface-variant mb-1 flex items-start gap-1"><span class="material-symbols-outlined text-[14px] mt-0.5">location_on</span> <span class="line-clamp-2">${item.alamat}</span></p>` : ''}
+                        ${item.nomor_telepon ? `<p class="text-body-sm font-body-sm text-on-surface-variant mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">call</span> ${item.nomor_telepon}</p>` : ''}
+                        <div class="mt-auto pt-4 border-t border-surface-variant flex justify-between items-center">
+                            <span class="text-body-sm font-body-sm font-bold text-on-surface truncate pr-2">${formatRupiah(item.harga)}</span>
+                            <button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-heritage-maroon group-hover:bg-heritage-maroon group-hover:text-white transition-colors shrink-0">
+                                <span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        `;
-        gridBeranda.innerHTML += card;
-    });
+                `;
+                gridBeranda.innerHTML += card;
+            });
+            gridBeranda.style.opacity = '1';
+        }, 500);
+    }
+
+    renderEtalase();
+    setInterval(renderEtalase, 5000);
+}
+
+function shuffleArray(array) {
+    let currentIndex = array.length, randomIndex;
+    while (currentIndex !== 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+    }
+    return array;
 }
 
 async function fetchDataAdmin() {
@@ -407,7 +431,7 @@ function renderKatalogData() {
     containerKatalog.innerHTML = '';
     filteredData.forEach((item, index) => {
         const card = `
-        <a class="group flex flex-col bg-warm-parchment border border-outline-variant rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300" href="#">
+        <a class="group flex flex-col bg-warm-parchment border border-outline-variant rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer" onclick="bukaPreview('${item.id}'); event.preventDefault();" href="#">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-surface-container">
                 <div class="absolute top-2 left-2 bg-black/60 text-white px-2 py-1 rounded-sm font-label-caps text-label-caps z-10 flex gap-2">
                     <span>${index + 1}</span>
@@ -481,4 +505,40 @@ async function initKatalogPage() {
     }
     fetchDataKatalog('semua');
     setupFilters();
+}
+
+// Modal Logic
+window.bukaPreview = function(id) {
+    const item = allKatalogData.find(d => d.id == id);
+    if (!item) return;
+
+    document.getElementById('preview-foto').src = item.foto_url || defaultImage;
+    document.getElementById('preview-nama').textContent = item.nama_usaha || '-';
+    document.getElementById('preview-pemilik').textContent = 'PEMILIK · ' + (item.pemilik || '-');
+    document.getElementById('preview-harga').textContent = formatRupiah(item.harga);
+    document.getElementById('preview-dusun').textContent = item.dusun || '-';
+    
+    document.getElementById('preview-alamat').textContent = item.alamat || '-';
+    document.getElementById('preview-nomor').textContent = item.nomor_telepon || '-';
+    
+    const deskripsiElem = document.getElementById('preview-deskripsi');
+    if (item.deskripsi && item.deskripsi.trim() !== '') {
+        deskripsiElem.textContent = item.deskripsi;
+        deskripsiElem.classList.remove('italic', 'opacity-70');
+    } else {
+        deskripsiElem.textContent = 'Deskripsi belum tersedia';
+        deskripsiElem.classList.add('italic', 'opacity-70');
+    }
+
+    const modal = document.getElementById('preview-modal');
+    modal.classList.remove('hidden');
+    // Prevent scrolling on body
+    document.body.style.overflow = 'hidden';
+}
+
+window.tutupPreview = function() {
+    const modal = document.getElementById('preview-modal');
+    modal.classList.add('hidden');
+    // Restore scrolling
+    document.body.style.overflow = '';
 }

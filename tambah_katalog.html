@@ -166,6 +166,14 @@
                             id="nomor_telepon" name="nomor_telepon" placeholder="Contoh: 081234567890" type="tel"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
                     </div>
+                    <!-- Deskripsi Produk -->
+                    <div class="flex flex-col gap-2 md:col-span-2">
+                        <label class="text-label-caps font-label-caps text-heritage-maroon" for="deskripsi">Deskripsi Produk</label>
+                        <textarea
+                            class="w-full bg-surface border border-golden-sand rounded-lg px-4 py-3 text-body-md focus:outline-none focus:border-heritage-maroon focus:ring-1 focus:ring-heritage-maroon transition-colors min-h-[120px]"
+                            id="deskripsi" name="deskripsi" placeholder="Tuliskan penjelasan produk, keunggulan, atau varian yang tersedia..."
+                            rows="4"></textarea>
+                    </div>
                     <!-- Actions -->
                     <div class="md:col-span-2 flex justify-end gap-4 mt-4 pt-6 border-t border-outline-variant">
                         <a href="admin_dashboard.html"
